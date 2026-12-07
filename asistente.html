@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asistente de carrera y Mentorías (Página 3) — Conecta Empleo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main" class="enlace-saltar">Saltar al contenido principal</a>
+
+  <!-- Barra superior completa idéntica -->
+  <header class="encabezado-principal">
+    <div class="contenedor encabezado-contenido">
+      <a href="index.html" class="marca-logo" aria-label="Conecta Empleo, ir a Inicio">
+        <span class="marca-icono" aria-hidden="true">CE</span>
+        <span class="marca-texto">Conecta Empleo</span>
+      </a>
+
+      <nav aria-label="Principal" class="nav-principal">
+        <ul class="nav-lista">
+          <li>
+            <a href="index.html" class="nav-enlace">
+              <span class="nav-icono" aria-hidden="true">🏠</span>
+              <span class="nav-texto">Inicio</span>
+            </a>
+          </li>
+          <li class="nav-item-desplegable">
+            <a href="index.html" class="nav-enlace" aria-haspopup="true">
+              <span class="nav-icono" aria-hidden="true">💼</span>
+              <span class="nav-texto">Buscar empleo</span>
+            </a>
+            <ul class="nav-submenu" aria-label="Páginas de Buscar empleo">
+              <li><a href="index.html">Página 1: Detalle de oferta</a></li>
+              <li><a href="recomendadas.html">Página 2: Ofertas recomendadas</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="recomendadas.html#mis-postulaciones" class="nav-enlace">
+              <span class="nav-icono" aria-hidden="true">📋</span>
+              <span class="nav-texto">Mis postulaciones</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html#seccion-aprender" class="nav-enlace">
+              <span class="nav-icono" aria-hidden="true">🎓</span>
+              <span class="nav-texto">Aprender</span>
+            </a>
+          </li>
+          <li>
+            <a href="asistente.html" class="nav-enlace" aria-current="page">
+              <span class="nav-icono" aria-hidden="true">🧭</span>
+              <span class="nav-texto">Mentorías</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="encabezado-utilidades">
+        <form id="form-busqueda-global" class="buscador-global" role="search">
+          <label for="input-busqueda-global" class="sr-only">Buscar empleo, cargo o empresa</label>
+          <input
+            type="search"
+            id="input-busqueda-global"
+            class="campo-busqueda"
+            placeholder="Buscar..."
+            autocomplete="off"
+          >
+          <button type="submit" class="btn-icono-header" aria-label="Buscar">
+            <span aria-hidden="true">🔍</span>
+          </button>
+        </form>
+
+        <button
+          type="button"
+          id="btn-toggle-hci"
+          class="btn-interruptor-hci"
+          role="switch"
+          aria-checked="false"
+        >
+          <span class="interruptor-indicador" aria-hidden="true"></span>
+          <span>Ver principios HCI</span>
+        </button>
+
+        <div class="utilidad-contenedor">
+          <button
+            type="button"
+            id="btn-notificaciones"
+            class="btn-icono-header"
+            aria-label="Notificaciones, 2 sin leer"
+            aria-expanded="false"
+            aria-controls="panel-notificaciones"
+          >
+            <span aria-hidden="true">🔔</span>
+            <span class="contador-notificaciones" aria-hidden="true">2</span>
+          </button>
+          <div id="panel-notificaciones" class="popover-header" role="region" aria-label="Notificaciones recientes" hidden>
+            <p class="popover-titulo">Recordatorios activos</p>
+            <ul class="lista-notificaciones">
+              <li>Practicante de Análisis de Datos cierra en 5 días.</li>
+              <li>Tu postulación a Ejecutivo Senior pasó a revisión.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="utilidad-contenedor">
+          <button
+            type="button"
+            id="btn-perfil"
+            class="btn-perfil"
+            aria-label="Mi perfil de usuario"
+            aria-expanded="false"
+            aria-controls="panel-perfil"
+          >
+            <span class="avatar-circulo" aria-hidden="true">👤</span>
+            <span class="perfil-texto">Mi perfil</span>
+          </button>
+          <div id="panel-perfil" class="popover-header" role="region" aria-label="Resumen de perfil" hidden>
+            <p class="popover-titulo">Lucía Pérez</p>
+            <p class="texto-secundario-sm">CV verificado · Preferencias de privacidad activas</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="anunciador-global" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- =====================================================================
+       INTERFAZ 3: ASISTENTE DE CARRERA Y MENTORÍAS (Segmento 3: Cambio de sector)
+       Distribución: Tres zonas (historial 3 cols, chat 5 cols, sugerencias 4 cols)
+       ===================================================================== -->
+  <main id="main" class="contenedor contenido-principal" tabindex="-1">
+    <div class="encabezado-vista encabezado-vista-flex">
+      <div>
+        <h1 class="titulo-pagina">Asistente de carrera</h1>
+        <span class="badge-ia"><span aria-hidden="true">✨</span> Simulación de IA · Asistente conversacional</span>
+      </div>
+    </div>
+
+    <div class="grid-12">
+      <!-- Zona izquierda (3 columnas): Historial -->
+      <aside class="col-3" aria-label="Historial de conversaciones">
+        <div class="tarjeta panel-asistente-col">
+          <h2 class="subtitulo-tarjeta">Historial de conversaciones</h2>
+          <button type="button" id="btn-nueva-conversacion" class="btn-secundario btn-ancho-completo">
+            + Nueva conversación
+          </button>
+          <ul id="lista-historial-chat" class="lista-historial">
+            <li>
+              <button type="button" class="btn-historial activo" data-historial="0">
+                <span aria-hidden="true">💬</span> Opciones fuera de ventas
+              </button>
+            </li>
+            <li>
+              <button type="button" class="btn-historial" data-historial="1">
+                <span aria-hidden="true">💬</span> Habilidades transferibles
+              </button>
+            </li>
+            <li>
+              <button type="button" class="btn-historial" data-historial="2">
+                <span aria-hidden="true">💬</span> Mi experiencia laboral
+              </button>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Zona central (5 columnas): Chat conversacional -->
+      <section class="col-5" aria-labelledby="titulo-chat-asistente">
+        <div class="tarjeta panel-asistente-col posicion-relativa">
+          <span class="etiqueta-hci">Human-AI Interaction: Control y autonomía</span>
+          <h2 id="titulo-chat-asistente" class="subtitulo-tarjeta">Conversación</h2>
+
+          <div
+            id="chat-mensajes"
+            class="chat-mensajes"
+            role="log"
+            aria-live="polite"
+            aria-relevant="additions"
+            aria-label="Mensajes del asistente de carrera"
+          ></div>
+
+          <p id="estado-voz" class="mensaje-estado-voz" role="status" aria-live="polite"></p>
+
+          <form id="form-chat-asistente" class="form-chat">
+            <label for="input-chat" class="etiqueta-filtro">Escribe o habla con el asistente</label>
+            <div class="fila-entrada-chat">
+              <input
+                type="text"
+                id="input-chat"
+                class="campo-texto-chat"
+                placeholder="Ej.: Tengo experiencia en atención al cliente..."
+                autocomplete="off"
+                required
+              >
+              <button
+                type="button"
+                id="btn-microfono"
+                class="btn-secundario btn-micro"
+                aria-label="Dictar mensaje por voz"
+              >
+                <span aria-hidden="true">🎤</span>
+              </button>
+              <button type="submit" class="btn-primario">Enviar</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Zona derecha (4 columnas): Sectores sugeridos y Mentorías -->
+      <aside class="col-4" aria-labelledby="titulo-sectores-sugeridos">
+        <div class="tarjeta panel-asistente-col posicion-relativa">
+          <span class="etiqueta-hci">Usabilidad: Reconocer antes que recordar</span>
+          <h2 id="titulo-sectores-sugeridos" class="subtitulo-tarjeta">Sectores sugeridos</h2>
+
+          <div id="aviso-sector-descartado" class="barra-deshacer" role="status" aria-live="polite" hidden>
+            <span>Sugerencia descartada.</span>
+            <button type="button" id="btn-deshacer-sector" class="btn-secundario-sm">Deshacer</button>
+          </div>
+
+          <div id="contenedor-sectores-sugeridos" class="lista-sectores">
+            <p class="estado-vacio-sugerencias">
+              Cuéntame tu experiencia en el chat y confirma lo que entendí para ver sectores compatibles contigo.
+            </p>
+          </div>
+
+          <div class="pie-sugerencias">
+            <p class="nota-autonomia">Son sugerencias, no decisiones. Tú eliges qué hacer.</p>
+            <a href="recomendadas.html" class="enlace-manual">Prefiero buscar manualmente</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="pie-principal">
+    <div class="contenedor pie-contenido">
+      <p>Conecta Empleo · Plataforma accesible centrada en las personas (WCAG 2.2 AA).</p>
+      <p class="texto-secundario-sm">Tus datos de exploración son privados y nunca postulamos sin tu confirmación explícita.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

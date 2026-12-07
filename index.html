@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle de la oferta (Página 1) — Conecta Empleo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Principio HCI (Diseño inclusivo - Experiencias comparables): Enlace visible al recibir foco -->
+  <a href="#main" class="enlace-saltar">Saltar al contenido principal</a>
+
+  <!-- =====================================================================
+       BARRA SUPERIOR COMPLETA COMÚN A TODOS LOS ARCHIVOS HTML
+       ===================================================================== -->
+  <header class="encabezado-principal">
+    <div class="contenedor encabezado-contenido">
+      <a href="index.html" class="marca-logo" aria-label="Conecta Empleo, ir a Inicio">
+        <span class="marca-icono" aria-hidden="true">CE</span>
+        <span class="marca-texto">Conecta Empleo</span>
+      </a>
+
+      <!-- Principio HCI (Arquitectura de información - Puertas de entrada) -->
+      <nav aria-label="Principal" class="nav-principal">
+        <ul class="nav-lista">
+          <li>
+            <a href="index.html" class="nav-enlace" aria-current="page">
+              <span class="nav-icono" aria-hidden="true">🏠</span>
+              <span class="nav-texto">Inicio</span>
+            </a>
+          </li>
+          <li class="nav-item-desplegable">
+            <a href="index.html" class="nav-enlace" aria-haspopup="true">
+              <span class="nav-icono" aria-hidden="true">💼</span>
+              <span class="nav-texto">Buscar empleo</span>
+            </a>
+            <ul class="nav-submenu" aria-label="Páginas de Buscar empleo">
+              <li><a href="index.html" aria-current="page">Página 1: Detalle de oferta</a></li>
+              <li><a href="recomendadas.html">Página 2: Ofertas recomendadas</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="recomendadas.html#mis-postulaciones" class="nav-enlace">
+              <span class="nav-icono" aria-hidden="true">📋</span>
+              <span class="nav-texto">Mis postulaciones</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html#seccion-aprender" class="nav-enlace">
+              <span class="nav-icono" aria-hidden="true">🎓</span>
+              <span class="nav-texto">Aprender</span>
+            </a>
+          </li>
+          <li>
+            <a href="asistente.html" class="nav-enlace">
+              <span class="nav-icono" aria-hidden="true">🧭</span>
+              <span class="nav-texto">Mentorías</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Utilidades derechas: Buscar, Ver principios HCI, Campana de notificaciones e Icono de usuario -->
+      <div class="encabezado-utilidades">
+        <form id="form-busqueda-global" class="buscador-global" role="search">
+          <label for="input-busqueda-global" class="sr-only">Buscar empleo, cargo o empresa</label>
+          <input
+            type="search"
+            id="input-busqueda-global"
+            class="campo-busqueda"
+            placeholder="Buscar..."
+            autocomplete="off"
+          >
+          <button type="submit" class="btn-icono-header" aria-label="Buscar">
+            <span aria-hidden="true">🔍</span>
+          </button>
+        </form>
+
+        <button
+          type="button"
+          id="btn-toggle-hci"
+          class="btn-interruptor-hci"
+          role="switch"
+          aria-checked="false"
+        >
+          <span class="interruptor-indicador" aria-hidden="true"></span>
+          <span>Ver principios HCI</span>
+        </button>
+
+        <div class="utilidad-contenedor">
+          <button
+            type="button"
+            id="btn-notificaciones"
+            class="btn-icono-header"
+            aria-label="Notificaciones, 2 sin leer"
+            aria-expanded="false"
+            aria-controls="panel-notificaciones"
+          >
+            <span aria-hidden="true">🔔</span>
+            <span class="contador-notificaciones" aria-hidden="true">2</span>
+          </button>
+          <div id="panel-notificaciones" class="popover-header" role="region" aria-label="Notificaciones recientes" hidden>
+            <p class="popover-titulo">Recordatorios activos</p>
+            <ul class="lista-notificaciones">
+              <li>Practicante de Análisis de Datos cierra en 5 días.</li>
+              <li>Tu postulación a Ejecutivo Senior pasó a revisión.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="utilidad-contenedor">
+          <button
+            type="button"
+            id="btn-perfil"
+            class="btn-perfil"
+            aria-label="Mi perfil de usuario"
+            aria-expanded="false"
+            aria-controls="panel-perfil"
+          >
+            <span class="avatar-circulo" aria-hidden="true">👤</span>
+            <span class="perfil-texto">Mi perfil</span>
+          </button>
+          <div id="panel-perfil" class="popover-header" role="region" aria-label="Resumen de perfil" hidden>
+            <p class="popover-titulo">Lucía Pérez</p>
+            <p class="texto-secundario-sm">CV verificado · Preferencias de privacidad activas</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="anunciador-global" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- =====================================================================
+       INTERFAZ 1: DETALLE DE LA OFERTA (Segmento 1: Estudiantes y recién egresados)
+       Distribución: Retícula de 12 columnas (8 izquierda + 4 derecha fija)
+       ===================================================================== -->
+  <main id="main" class="contenedor contenido-principal" tabindex="-1">
+    <!-- Pestañas de navegación rápida entre Página 1 y Página 2 de Buscar empleo -->
+    <nav aria-label="Páginas de Buscar empleo" class="subnav-buscar">
+      <a href="index.html" class="subnav-tab" aria-current="page">Página 1: Detalle de la oferta</a>
+      <a href="recomendadas.html" class="subnav-tab">Página 2: Ofertas recomendadas</a>
+    </nav>
+
+    <div class="encabezado-vista">
+      <h1 class="titulo-pagina">Detalle de la oferta</h1>
+    </div>
+
+    <div class="grid-12">
+      <!-- Columna izquierda (8 columnas) -->
+      <div class="col-8 columna-apilada">
+        <article class="tarjeta posicion-relativa">
+          <span class="etiqueta-hci">Arquitectura de información: Revelación</span>
+          <div class="oferta-cabecera">
+            <div class="oferta-logo-empresa" aria-hidden="true">GA</div>
+            <div class="oferta-datos-principales">
+              <h2 class="subtitulo-tarjeta">Practicante de Análisis de Datos</h2>
+              <p class="empresa-nombre">Grupo Andino S.A.C.</p>
+              <ul class="metadatos-lista" aria-label="Condiciones principales del puesto">
+                <li><span aria-hidden="true">📍</span> Lima</li>
+                <li><span aria-hidden="true">🏢</span> Híbrido</li>
+                <li><span aria-hidden="true">💰</span> S/ 1 200</li>
+              </ul>
+            </div>
+            <div class="oferta-estado-cierre">
+              <span class="chip-advertencia">
+                <span aria-hidden="true">⏳</span> Cierra en 5 días
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Requisitos con tooltips accesibles en SQL y Power BI -->
+        <article class="tarjeta posicion-relativa">
+          <span class="etiqueta-hci">Diseño de interacción: Descubribilidad</span>
+          <h2 class="subtitulo-tarjeta">Requisitos</h2>
+          <ul class="lista-requisitos">
+            <li>Últimos ciclos de Ingeniería de Sistemas, Estadística o recién egresado.</li>
+            <li>Manejo avanzado de Excel (tablas dinámicas y fórmulas lógicas).</li>
+            <li class="item-con-tooltip">
+              <span>Consultas básicas en <strong>SQL</strong></span>
+              <button
+                type="button"
+                class="btn-ayuda"
+                aria-expanded="false"
+                aria-controls="tooltip-sql"
+                aria-label="Explicación del término técnico SQL"
+              >?</button>
+              <div id="tooltip-sql" class="tooltip-accesible" role="tooltip" hidden>
+                <strong>SQL:</strong> Lenguaje estándar para consultar, filtrar y organizar datos guardados en bases de datos.
+              </div>
+            </li>
+            <li class="item-con-tooltip">
+              <span>Creación de reportes en <strong>Power BI</strong></span>
+              <button
+                type="button"
+                class="btn-ayuda"
+                aria-expanded="false"
+                aria-controls="tooltip-powerbi"
+                aria-label="Explicación del término técnico Power BI"
+              >?</button>
+              <div id="tooltip-powerbi" class="tooltip-accesible" role="tooltip" hidden>
+                <strong>Power BI:</strong> Herramienta de Microsoft para transformar datos en gráficos y paneles visuales interactivos.
+              </div>
+            </li>
+            <li>Capacidad analítica y comunicación clara de hallazgos al equipo.</li>
+          </ul>
+        </article>
+
+        <!-- Sub-retícula inferior: Beneficios y Sobre la empresa -->
+        <div class="subgrid-2">
+          <article class="tarjeta">
+            <h2 class="subtitulo-tarjeta">Beneficios</h2>
+            <ul class="lista-simple">
+              <li>Horario flexible compatible con estudios.</li>
+              <li>Acompañamiento guiado por un analista senior.</li>
+              <li>Seguro FOLA y certificado de prácticas preprofesionales.</li>
+            </ul>
+          </article>
+
+          <article class="tarjeta">
+            <h2 class="subtitulo-tarjeta">Sobre la empresa</h2>
+            <p>
+              Grupo Andino S.A.C. es una consultora de TI especializada en soluciones de analítica operativa y digitalización para empresas mineras e industriales en el Perú.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Columna derecha (4 columnas, panel fijo con position: sticky) -->
+      <aside class="col-4" aria-label="Resumen asistido y postulación">
+        <div class="tarjeta panel-fijo posicion-relativa">
+          <span class="etiqueta-hci">Human-AI Interaction: Transparencia</span>
+          <div class="ia-encabezado">
+            <span class="badge-ia">
+              <span aria-hidden="true">✨</span> Simulación de IA · Generado por IA
+            </span>
+          </div>
+
+          <h2 class="subtitulo-tarjeta">Esta oferta en palabras simples</h2>
+
+          <div id="contenedor-resumen-ia" class="caja-resumen-ia" aria-live="polite">
+            <p class="estado-analizando">Analizando la oferta...</p>
+          </div>
+
+          <!-- Bloque Aprender conectado desde el menú superior (#seccion-aprender) -->
+          <div id="seccion-aprender" class="bloque-brecha">
+            <h3 class="titulo-menor">Te falta aprender: Power BI</h3>
+            <ul class="lista-cursos">
+              <li>
+                <span class="curso-nombre">Creación de reportes en Power BI</span>
+                <span class="curso-meta">Gratis · 6 horas · Certificado</span>
+              </li>
+              <li>
+                <span class="curso-nombre">Visualización de datos para principiantes</span>
+                <span class="curso-meta">Gratis · 4 horas · Ruta guiada</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bloque-original">
+            <p class="aviso-ia-nota">Puede contener errores. Revisa la oferta original.</p>
+            <button
+              type="button"
+              id="btn-ver-original"
+              class="btn-enlace"
+              aria-expanded="false"
+              aria-controls="texto-original-oferta"
+            >
+              Ver texto original
+            </button>
+            <div id="texto-original-oferta" class="caja-texto-original" hidden>
+              <p>
+                <strong>Convocatoria oficial — Grupo Andino S.A.C.:</strong> Buscamos estudiante de 8.º a 10.º ciclo o egresado reciente de Ingeniería de Sistemas, Industrial o Estadística para apoyar en la extracción de información mediante consultas SQL, limpieza en Excel avanzado y diseño de tableros de control en Power BI para proyectos del sector minero. Modalidad híbrida (3 días en San Isidro, 2 días remoto). Subvención económica de S/ 1 200 mensuales.
+              </p>
+            </div>
+          </div>
+
+          <div class="fila-botones-ia posicion-relativa">
+            <span class="etiqueta-hci">Human-AI Interaction: Retroalimentación</span>
+            <button type="button" id="btn-no-util" class="btn-secundario-sm">No es útil</button>
+            <button type="button" id="btn-reintentar-ia" class="btn-secundario-sm">Volver a intentar</button>
+          </div>
+          <p id="feedback-ia-mensaje" class="mensaje-feedback-ia" aria-live="polite"></p>
+
+          <hr class="separador">
+
+          <div class="bloque-postulacion posicion-relativa">
+            <span class="etiqueta-hci">Usabilidad: Prevención de errores</span>
+            <div class="campo-checkbox">
+              <input
+                type="checkbox"
+                id="check-cv-adjunto"
+                aria-describedby="error-cv-adjunto"
+              >
+              <label for="check-cv-adjunto">CV adjunto (CV_Lucia_Perez.pdf)</label>
+            </div>
+            <p id="error-cv-adjunto" class="mensaje-error" role="alert" hidden>
+              <span aria-hidden="true">⚠️</span> Falta adjuntar tu CV
+            </p>
+
+            <div id="confirmacion-postulacion" class="caja-exito" role="status" aria-live="polite" hidden></div>
+
+            <div class="acciones-principales-oferta">
+              <button type="button" id="btn-postular" class="btn-primario btn-ancho-completo">
+                Postular
+              </button>
+              <button
+                type="button"
+                id="btn-guardar-oferta"
+                class="btn-secundario btn-ancho-completo"
+                aria-pressed="false"
+              >
+                Guardar oferta
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="pie-principal">
+    <div class="contenedor pie-contenido">
+      <p>Conecta Empleo · Plataforma accesible centrada en las personas (WCAG 2.2 AA).</p>
+      <p class="texto-secundario-sm">Tus datos de exploración son privados y nunca postulamos sin tu confirmación explícita.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

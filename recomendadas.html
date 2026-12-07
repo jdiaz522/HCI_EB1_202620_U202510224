@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ofertas recomendadas (Página 2) — Conecta Empleo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main" class="enlace-saltar">Saltar al contenido principal</a>
+
+  <!-- Barra superior completa idéntica -->
+  <header class="encabezado-principal">
+    <div class="contenedor encabezado-contenido">
+      <a href="index.html" class="marca-logo" aria-label="Conecta Empleo, ir a Inicio">
+        <span class="marca-icono" aria-hidden="true">CE</span>
+        <span class="marca-texto">Conecta Empleo</span>
+      </a>
+
+      <nav aria-label="Principal" class="nav-principal">
+        <ul class="nav-lista">
+          <li>
+            <a href="index.html" class="nav-enlace">
+              <span class="nav-icono" aria-hidden="true">🏠</span>
+              <span class="nav-texto">Inicio</span>
+            </a>
+          </li>
+          <li class="nav-item-desplegable">
+            <a href="recomendadas.html" class="nav-enlace" aria-current="page" aria-haspopup="true">
+              <span class="nav-icono" aria-hidden="true">💼</span>
+              <span class="nav-texto">Buscar empleo</span>
+            </a>
+            <ul class="nav-submenu" aria-label="Páginas de Buscar empleo">
+              <li><a href="index.html">Página 1: Detalle de oferta</a></li>
+              <li><a href="recomendadas.html" aria-current="page">Página 2: Ofertas recomendadas</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="recomendadas.html#mis-postulaciones" class="nav-enlace">
+              <span class="nav-icono" aria-hidden="true">📋</span>
+              <span class="nav-texto">Mis postulaciones</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html#seccion-aprender" class="nav-enlace">
+              <span class="nav-icono" aria-hidden="true">🎓</span>
+              <span class="nav-texto">Aprender</span>
+            </a>
+          </li>
+          <li>
+            <a href="asistente.html" class="nav-enlace">
+              <span class="nav-icono" aria-hidden="true">🧭</span>
+              <span class="nav-texto">Mentorías</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="encabezado-utilidades">
+        <form id="form-busqueda-global" class="buscador-global" role="search">
+          <label for="input-busqueda-global" class="sr-only">Buscar empleo, cargo o empresa</label>
+          <input
+            type="search"
+            id="input-busqueda-global"
+            class="campo-busqueda"
+            placeholder="Buscar..."
+            autocomplete="off"
+          >
+          <button type="submit" class="btn-icono-header" aria-label="Buscar">
+            <span aria-hidden="true">🔍</span>
+          </button>
+        </form>
+
+        <button
+          type="button"
+          id="btn-toggle-hci"
+          class="btn-interruptor-hci"
+          role="switch"
+          aria-checked="false"
+        >
+          <span class="interruptor-indicador" aria-hidden="true"></span>
+          <span>Ver principios HCI</span>
+        </button>
+
+        <div class="utilidad-contenedor">
+          <button
+            type="button"
+            id="btn-notificaciones"
+            class="btn-icono-header"
+            aria-label="Notificaciones, 2 sin leer"
+            aria-expanded="false"
+            aria-controls="panel-notificaciones"
+          >
+            <span aria-hidden="true">🔔</span>
+            <span class="contador-notificaciones" aria-hidden="true">2</span>
+          </button>
+          <div id="panel-notificaciones" class="popover-header" role="region" aria-label="Notificaciones recientes" hidden>
+            <p class="popover-titulo">Recordatorios activos</p>
+            <ul class="lista-notificaciones">
+              <li>Practicante de Análisis de Datos cierra en 5 días.</li>
+              <li>Tu postulación a Ejecutivo Senior pasó a revisión.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="utilidad-contenedor">
+          <button
+            type="button"
+            id="btn-perfil"
+            class="btn-perfil"
+            aria-label="Mi perfil de usuario"
+            aria-expanded="false"
+            aria-controls="panel-perfil"
+          >
+            <span class="avatar-circulo" aria-hidden="true">👤</span>
+            <span class="perfil-texto">Mi perfil</span>
+          </button>
+          <div id="panel-perfil" class="popover-header" role="region" aria-label="Resumen de perfil" hidden>
+            <p class="popover-titulo">Lucía Pérez</p>
+            <p class="texto-secundario-sm">CV verificado · Preferencias de privacidad activas</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="anunciador-global" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- =====================================================================
+       INTERFAZ 2: OFERTAS RECOMENDADAS PARA TI (Segmento 2: Profesionales con experiencia)
+       Distribución: Barra lateral (3 columnas) + Contenido (9 columnas)
+       ===================================================================== -->
+  <main id="main" class="contenedor contenido-principal" tabindex="-1">
+    <nav aria-label="Páginas de Buscar empleo" class="subnav-buscar">
+      <a href="index.html" class="subnav-tab">Página 1: Detalle de la oferta</a>
+      <a href="recomendadas.html" class="subnav-tab" aria-current="page">Página 2: Ofertas recomendadas</a>
+    </nav>
+
+    <div class="encabezado-vista encabezado-vista-flex">
+      <div>
+        <h1 class="titulo-pagina">Ofertas recomendadas para ti</h1>
+        <div class="subtitulo-con-badge">
+          <p class="texto-secundario">Ordenadas según tu experiencia y preferencias</p>
+          <span class="badge-ia"><span aria-hidden="true">✨</span> Simulación de IA</span>
+        </div>
+      </div>
+
+      <div class="control-ordenar posicion-relativa">
+        <span class="etiqueta-hci">Diseño inclusivo: Ofrece opciones</span>
+        <label for="select-ordenar" class="etiqueta-inline">Ordenar por:</label>
+        <select id="select-ordenar" class="campo-select">
+          <option value="recomendacion">Recomendación</option>
+          <option value="fecha">Fecha más reciente</option>
+          <option value="sueldo">Mayor sueldo</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-12">
+      <!-- Barra lateral de filtros (3 columnas) -->
+      <aside class="col-3" aria-label="Filtros de búsqueda">
+        <div class="tarjeta posicion-relativa">
+          <span class="etiqueta-hci">Arquitectura de información: Clasificación múltiple</span>
+          <h2 class="subtitulo-tarjeta">Filtros</h2>
+
+          <div class="grupo-filtro">
+            <label for="filtro-salario" class="etiqueta-filtro">
+              Rango salarial: <strong id="valor-salario-texto">Desde S/ 6 000</strong>
+            </label>
+            <input
+              type="range"
+              id="filtro-salario"
+              class="campo-rango"
+              min="6000"
+              max="11000"
+              step="500"
+              value="6000"
+            >
+            <div class="rango-extremos" aria-hidden="true">
+              <span>S/ 6 000</span>
+              <span>S/ 11 000</span>
+            </div>
+          </div>
+
+          <fieldset class="grupo-filtro fieldset-limpio">
+            <legend class="etiqueta-filtro">Modalidad</legend>
+            <div class="campo-checkbox">
+              <input type="checkbox" id="mod-remoto" value="Remoto" class="check-modalidad" checked>
+              <label for="mod-remoto">Remoto</label>
+            </div>
+            <div class="campo-checkbox">
+              <input type="checkbox" id="mod-hibrido" value="Híbrido" class="check-modalidad" checked>
+              <label for="mod-hibrido">Híbrido</label>
+            </div>
+            <div class="campo-checkbox">
+              <input type="checkbox" id="mod-presencial" value="Presencial" class="check-modalidad" checked>
+              <label for="mod-presencial">Presencial</label>
+            </div>
+          </fieldset>
+
+          <div class="grupo-filtro">
+            <label for="filtro-ubicacion" class="etiqueta-filtro">Ubicación</label>
+            <select id="filtro-ubicacion" class="campo-select btn-ancho-completo">
+              <option value="Todas">Todas las ubicaciones</option>
+              <option value="Lima">Lima</option>
+              <option value="Arequipa">Arequipa</option>
+              <option value="Trujillo">Trujillo</option>
+            </select>
+          </div>
+
+          <button
+            type="button"
+            id="btn-editar-preferencias"
+            class="btn-secundario btn-ancho-completo"
+            aria-expanded="false"
+            aria-controls="panel-preferencias"
+          >
+            Editar mis preferencias
+          </button>
+
+          <div id="panel-preferencias" class="panel-preferencias" hidden>
+            <label for="input-rol-preferido" class="etiqueta-filtro">Área objetivo</label>
+            <input type="text" id="input-rol-preferido" class="campo-texto-sm" value="Ventas B2B y Cuentas Clave">
+            <button type="button" id="btn-guardar-preferencias" class="btn-primario btn-ancho-completo">
+              Guardar preferencias
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Contenido principal (9 columnas) -->
+      <div class="col-9 columna-apilada">
+        <div id="contenedor-chips-filtros" class="fila-chips" aria-label="Filtros activos"></div>
+
+        <div id="aviso-oferta-ocultada" class="barra-deshacer" role="status" aria-live="polite" hidden>
+          <span>Oferta ocultada. Esto ajustará tus próximas recomendaciones.</span>
+          <button type="button" id="btn-deshacer-ocultar" class="btn-secundario-sm">Deshacer</button>
+        </div>
+
+        <div id="lista-ofertas-recomendadas" class="lista-tarjetas-ofertas"></div>
+
+        <!-- Sección Mis postulaciones -->
+        <section id="mis-postulaciones" class="tarjeta posicion-relativa" aria-labelledby="titulo-mis-postulaciones">
+          <span class="etiqueta-hci">Usabilidad: Visibilidad del estado del sistema</span>
+          <div class="cabecera-seccion-interna">
+            <h2 id="titulo-mis-postulaciones" class="subtitulo-tarjeta">Mis postulaciones</h2>
+            <button type="button" id="btn-simular-actualizacion" class="btn-secundario-sm">
+              Simular actualización
+            </button>
+          </div>
+          <p id="anuncio-postulaciones" class="sr-only" aria-live="polite"></p>
+          <ul id="lista-mis-postulaciones" class="lista-postulaciones"></ul>
+        </section>
+      </div>
+    </div>
+
+    <!-- Barra fija inferior para comparar 2 o más ofertas -->
+    <div id="barra-comparacion" class="barra-fija-comparar" role="region" aria-label="Comparador de ofertas" hidden>
+      <div class="contenedor barra-comparar-contenido">
+        <p id="texto-seleccionadas" class="texto-comparar"><strong>0 ofertas seleccionadas</strong></p>
+        <button type="button" id="btn-comparar-ahora" class="btn-primario">
+          Comparar ahora
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie-principal">
+    <div class="contenedor pie-contenido">
+      <p>Conecta Empleo · Plataforma accesible centrada en las personas (WCAG 2.2 AA).</p>
+      <p class="texto-secundario-sm">Tus datos de exploración son privados y nunca postulamos sin tu confirmación explícita.</p>
+    </div>
+  </footer>
+
+  <!-- Modal accesible de comparación -->
+  <div id="modal-comparador" class="modal-fondo" hidden>
+    <div
+      class="modal-caja"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titulo-modal-comparar"
+      tabindex="-1"
+    >
+      <div class="modal-cabecera">
+        <h2 id="titulo-modal-comparar" class="subtitulo-tarjeta">Comparación de ofertas seleccionadas</h2>
+        <button type="button" id="btn-cerrar-modal" class="btn-secundario-sm" aria-label="Cerrar comparador">
+          Cerrar ✕
+        </button>
+      </div>
+      <div class="tabla-responsiva">
+        <table class="tabla-comparativa">
+          <caption class="sr-only">Comparación detallada de sueldo, modalidad, ubicación, beneficios y crecimiento</caption>
+          <thead id="tabla-comparar-head"></thead>
+          <tbody id="tabla-comparar-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
